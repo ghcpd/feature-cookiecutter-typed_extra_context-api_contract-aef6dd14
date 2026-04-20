@@ -51,6 +51,9 @@ def validate_extra_context(
       key=value     - string value
       key:=value    - JSON-typed value (parsed as JSON)
     """
+    if not value:
+        return None
+
     for string in value:
         if '=' not in string:
             msg = (
