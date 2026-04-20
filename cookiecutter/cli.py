@@ -75,7 +75,7 @@ def validate_extra_context(
         else:
             key, val = s.split('=', 1)
             result[key] = val
-    return result
+    return result if result else None
 
 
 def list_installed_templates(
