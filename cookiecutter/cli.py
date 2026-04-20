@@ -75,7 +75,7 @@ def validate_extra_context(
         else:
             key, val = s.split('=', 1)
             result[key] = val
-    return result
+    return result or None
 
 
 def list_installed_templates(
@@ -205,7 +205,7 @@ def list_installed_templates(
 )
 def main(
     template: str,
-    extra_context: dict[str, Any],
+    extra_context: dict[str, Any] | None,
     no_input: bool,
     checkout: str,
     verbose: bool,

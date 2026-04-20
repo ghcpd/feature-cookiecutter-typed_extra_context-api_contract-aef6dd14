@@ -1,0 +1,61 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_feature-cookiecutter-typed_extra_context-api_contract-aef6dd14_gpt-5.4_el04qm6o/repo  (read & edit files here)
+- Docker container: bugbash-2d5f9168  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Replay mode broken after upgrading — says I'm passing extra context when I'm not
+
+I just upgraded cookiecutter to the latest version and now I can't use the replay feature at all. I had a template that I previously generated successfully, and I wanted to regenerate it using the same settings with `--replay`. I ran something like:
+
+```
+cookiecutter --replay my-template-directory
+```
+
+And I got back an error:
+
+> You can not use both replay and no_input or extra_context at the same time.
+
+But I'm NOT passing any extra context! I'm literally just using `--replay` with a template path. No extra key=value pairs, no --no-input, nothing else. This used to work fine before the upgrade.
+
+I also tried `--replay` combined with `--default-config` and a few other variations, and I get the same error every time. It seems like cookiecutter thinks I'm passing extra context even when I'm not providing any.
+
+My environment:
+- Python 3.10.x
+- cookiecutter latest from pip
+- Ubuntu 22.04
+
+I'm wondering if maybe a dependency update changed something? Or maybe there's some incompatibility with my config file? I tried with `--default-config` too though and same result, so I don't think it's that.
+
+This is blocking my CI/CD pipeline where we use `--replay` to regenerate projects with stored settings. Pretty urgent for us since all our template automation is broken now.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-2d5f9168 bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-cookiecutter-typed_extra_context-api_contract-aef6dd14_gpt-5.4_el04qm6o/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-2d5f9168 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-no-False] tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-yes-True] tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=no-None-False] tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=yes-None-True] tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-no-False] tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-yes-True] tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=no-None-False] tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=yes-None-True] tests/test_cli.py::test_cli_exit_on_noinput_and_replay tests/test_cli.py::test_cli_output_dir[--output-dir] tests/test_cli.py::test_cli_output_dir[-o] tests/test_cli.py::test_cli_replay tests/test_cli.py::test_cli_replay_file tests/test_cli.py::test_cli_replay_generated tests/test_cli.py::test_default_user_config tests/test_cli.py::test_default_user_config_overwrite tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[--overwrite-if-exists] tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[-f] tests/test_cli.py::test_user_config -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_feature-cookiecutter-typed_extra_context-api_contract-aef6dd14_gpt-5.4_el04qm6o/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-cookiecutter-typed_extra_context-api_contract-aef6dd14_gpt-5.4_el04qm6o/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-2d5f9168 bash -c "cd /repo && python3 -m pytest tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-no-False] tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-yes-True] tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=no-None-False] tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=yes-None-True] tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-no-False] tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-yes-True] tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=no-None-False] tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=yes-None-True] tests/test_cli.py::test_cli_exit_on_noinput_and_replay tests/test_cli.py::test_cli_output_dir[--output-dir] tests/test_cli.py::test_cli_output_dir[-o] tests/test_cli.py::test_cli_replay tests/test_cli.py::test_cli_replay_file tests/test_cli.py::test_cli_replay_generated tests/test_cli.py::test_default_user_config tests/test_cli.py::test_default_user_config_overwrite tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[--overwrite-if-exists] tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[-f] tests/test_cli.py::test_user_config -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_feature-cookiecutter-typed_extra_context-api_contract-aef6dd14_gpt-5.4_el04qm6o/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
